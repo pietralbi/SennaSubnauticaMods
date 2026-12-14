@@ -45,7 +45,11 @@ namespace SlotExtender.Patches
         private static bool IsSlotExtenderVehicle(CrushDamage crushDamage)
         {
             Vehicle vehicle = crushDamage.vehicle ?? crushDamage.GetComponent<Vehicle>();
+#if BELOWZERO
+            return vehicle is Exosuit;
+#else
             return vehicle is SeaMoth || vehicle is Exosuit;
+#endif
         }
 
         private static void QueueMessage(CrushDamage crushDamage, float previousCrushDepth)
@@ -93,14 +97,23 @@ namespace SlotExtender.Patches
         {
             internal static void Prefix(Vehicle __instance)
             {
-                if (__instance is SeaMoth || __instance is Exosuit)
+                if (IsSupportedVehicle(__instance))
                     moduleSlotReplayDepth++;
             }
 
             internal static void Postfix(Vehicle __instance)
             {
-                if ((__instance is SeaMoth || __instance is Exosuit) && moduleSlotReplayDepth > 0)
+                if (IsSupportedVehicle(__instance) && moduleSlotReplayDepth > 0)
                     moduleSlotReplayDepth--;
+            }
+
+            private static bool IsSupportedVehicle(Vehicle vehicle)
+            {
+#if BELOWZERO
+                return vehicle is Exosuit;
+#else
+                return vehicle is SeaMoth || vehicle is Exosuit;
+#endif
             }
         }
     }

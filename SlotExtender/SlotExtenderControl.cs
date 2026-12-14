@@ -18,12 +18,15 @@ namespace SlotExtender
             // set this SlotExtender instance
             Instance = this;
 
+#if SUBNAUTICA
             if (gameObject.GetComponent<SeaMoth>())
             {
                 // set this Vehicle to SeaMoth
                 ThisVehicle = GetComponent<SeaMoth>();
             }
-            else if (gameObject.GetComponent<Exosuit>())
+            else
+#endif
+            if (gameObject.GetComponent<Exosuit>())
             {
                 // set this Vehicle to Exosuit
                 ThisVehicle = Instance.GetComponent<Exosuit>();
@@ -44,7 +47,7 @@ namespace SlotExtender
 
             isActive = Player.main.currentMountedVehicle == ThisVehicle ? true : false;
 
-            SNLogger.Log($"Broadcasting message: 'WakeUp', Vehicle Name: {ThisVehicle.GetName()}, Instance ID: {ThisVehicle.GetInstanceID()}");
+            SNLogger.Log($"Broadcasting message: 'WakeUp', Vehicle Name: {ThisVehicle.name}, Instance ID: {ThisVehicle.GetInstanceID()}");
 
             gameObject.BroadcastMessage("WakeUp", SendMessageOptions.DontRequireReceiver);
         }        
@@ -100,7 +103,7 @@ namespace SlotExtender
             if (!IsPlayerInVehicle())
                 return; // Player not in any vehicle. Exit method.
 
-            if (GameInput.GetButtonDown(SEInput.Upgrade))
+            if (SEInput.GetUpgradeDown())
             {
                 if (PdaMain.isOpen)
                 {
@@ -113,7 +116,7 @@ namespace SlotExtender
                     return;
                 }
             }
-            else if (GameInput.GetButtonDown(SEInput.Storage))
+            else if (SEInput.GetStorageDown())
             {
                 if (ThisVehicle.GetType() != typeof(Exosuit))
                     return;
@@ -124,7 +127,11 @@ namespace SlotExtender
                 }
                 else
                 {
+#if BELOWZERO
+                    ThisVehicle.GetComponent<Exosuit>().storageContainer.Open(Player.main.transform);
+#else
                     ThisVehicle.GetComponent<Exosuit>().storageContainer.Open();
+#endif
                     return;
                 }
             }
@@ -153,37 +160,37 @@ namespace SlotExtender
                 TryUseSlotItem(4);
                 return;
             }
-            else if (GameInput.GetButtonDown(SEInput.Slot6))
+            else if (SEInput.GetExtendedSlotDown(5))
             {
                 TryUseSlotItem(5);
                 return;
             }
-            else if (GameInput.GetButtonDown(SEInput.Slot7))
+            else if (SEInput.GetExtendedSlotDown(6))
             {
                 TryUseSlotItem(6);
                 return;
             }
-            else if (GameInput.GetButtonDown(SEInput.Slot8))
+            else if (SEInput.GetExtendedSlotDown(7))
             {
                 TryUseSlotItem(7);
                 return;
             }
-            else if (GameInput.GetButtonDown(SEInput.Slot9))
+            else if (SEInput.GetExtendedSlotDown(8))
             {
                 TryUseSlotItem(8);
                 return;
             }
-            else if (GameInput.GetButtonDown(SEInput.Slot10))
+            else if (SEInput.GetExtendedSlotDown(9))
             {
                 TryUseSlotItem(9);
                 return;
             }
-            else if (GameInput.GetButtonDown(SEInput.Slot11))
+            else if (SEInput.GetExtendedSlotDown(10))
             {
                 TryUseSlotItem(10);
                 return;
             }
-            else if (GameInput.GetButtonDown(SEInput.Slot12))
+            else if (SEInput.GetExtendedSlotDown(11))
             {
                 TryUseSlotItem(11);
                 return;
@@ -207,6 +214,7 @@ namespace SlotExtender
                 return;
             }
 
+#if SUBNAUTICA
             if (ThisVehicle.GetType() == typeof(SeaMoth))
             {
                 if (ThisVehicle.GetSlotBinding(slotID) == TechType.VehicleStorageModule)
@@ -216,14 +224,20 @@ namespace SlotExtender
                     return;
                 }
             }
-            else if (ThisVehicle.GetType() == typeof(Exosuit))
+            else
+#endif
+            if (ThisVehicle.GetType() == typeof(Exosuit))
             {
                 Exosuit exosuit = ThisVehicle.GetComponent<Exosuit>();
                 int moduleSlotID = slotID + 2;
 
                 if (exosuit != null && exosuit.GetSlotBinding(moduleSlotID) == TechType.VehicleStorageModule)
                 {
+#if BELOWZERO
+                    exosuit.storageContainer.Open(Player.main.transform);
+#else
                     exosuit.storageContainer.Open();
+#endif
                     return;
                 }
 
@@ -242,7 +256,11 @@ namespace SlotExtender
 
         public bool IsPlayerInVehicle()
         {
+#if BELOWZERO
+            return Player.main && Player.main.inExosuit;
+#else
             return Player.main && (Player.main.inSeamoth || Player.main.inExosuit);
+#endif
         }
     }
 }

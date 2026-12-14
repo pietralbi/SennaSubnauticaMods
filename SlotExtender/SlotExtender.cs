@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using HarmonyLib;
@@ -11,12 +11,16 @@ using System.IO;
 namespace SlotExtender
 {
     [BepInPlugin(GUID, MODNAME, VERSION)]
+#if BELOWZERO
+    [BepInProcess("SubnauticaZero.exe")]
+#else
     [BepInProcess("Subnautica.exe")]
+#endif
     internal class SlotExtender : BaseUnityPlugin
     {
         private const string GUID = "com.senna.slotextender";
         private const string MODNAME = "SlotExtender";
-        private const string VERSION = "2.7.2";
+        private const string VERSION = "2.7.4";
 
         internal ManualLogSource BepinLogger;
         internal SlotExtender mInstance;
@@ -116,4 +120,3 @@ namespace SlotExtender
         }
     }
 }
-

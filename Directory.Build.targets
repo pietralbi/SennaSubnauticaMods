@@ -1,0 +1,18 @@
+<Project>
+  <Target Name="DeploySlotExtender" AfterTargets="Build" Condition="'$(DeployToGame)' == 'true' and '$(MSBuildProjectName)' == 'SlotExtender'">
+    <PropertyGroup>
+      <SlotExtenderDeployDir>$(BepInExDir)\plugins\Slot Extender</SlotExtenderDeployDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(SlotExtenderDeployDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(SlotExtenderDeployDir)" SkipUnchangedFiles="false" />
+    <Copy SourceFiles="$(TargetDir)$(AssemblyName).pdb" DestinationFolder="$(SlotExtenderDeployDir)" SkipUnchangedFiles="false" Condition="Exists('$(TargetDir)$(AssemblyName).pdb')" />
+  </Target>
+  <Target Name="DeployLoadDepthWarningFix" AfterTargets="Build" Condition="'$(DeployToGame)' == 'true' and '$(MSBuildProjectName)' == 'LoadDepthWarningFix'">
+    <PropertyGroup>
+      <LoadDepthWarningFixDeployDir>$(BepInExDir)\plugins\Load Depth Warning Fix</LoadDepthWarningFixDeployDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(LoadDepthWarningFixDeployDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(LoadDepthWarningFixDeployDir)" SkipUnchangedFiles="false" />
+    <Copy SourceFiles="$(TargetDir)$(AssemblyName).pdb" DestinationFolder="$(LoadDepthWarningFixDeployDir)" SkipUnchangedFiles="false" Condition="Exists('$(TargetDir)$(AssemblyName).pdb')" />
+  </Target>
+</Project>

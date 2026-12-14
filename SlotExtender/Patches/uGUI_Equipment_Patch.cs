@@ -85,23 +85,40 @@ namespace SlotExtender.Patches
             }
 
             // initializing GameObject variables for cloning
-            GameObject NormalModuleSlot = transform.Find("SeamothModule2").gameObject;
-            GameObject ChipSlot = transform.Find("Chip1").gameObject;
+            Transform normalModuleTransform = transform.Find(
+#if BELOWZERO
+                "SeaTruckModule2"
+#else
+                "SeamothModule2"
+#endif
+            );
+            GameObject NormalModuleSlot = normalModuleTransform != null ? normalModuleTransform.gameObject : null;
+            Transform chipTransform = transform.Find("Chip1");
+            GameObject ChipSlot = chipTransform != null ? chipTransform.gameObject : null;
 
             // processing Player chip slots            
             SlotHelper.SessionNewChipSlots.ForEach(slotData => _processSlot(slotData, ChipSlot));
 
-            // processing Seamoth slots            
+#if BELOWZERO
+            // processing SeaTruck slots
+            SlotHelper.SessionSeaTruckSlots.ForEach(slotData => _processSlot(slotData, NormalModuleSlot));
+#else
+            // processing Seamoth slots
             SlotHelper.SessionSeamothSlots.ForEach(slotData => _processSlot(slotData, NormalModuleSlot));
 
             // repositioning Seamoth background picture
-            transform.Find("SeamothModule1/Seamoth").localPosition = SlotHelper.VehicleImgPos;
+            Transform seamothImage = transform.Find("SeamothModule1/Seamoth");
+            if (seamothImage != null)
+                seamothImage.localPosition = SlotHelper.VehicleImgPos;
+#endif
 
             // processing Exosuit slots
             SlotHelper.SessionExosuitSlots.ForEach(slotData => _processSlot(slotData, NormalModuleSlot));
 
             // repositioning Exosuit background picture
-            transform.Find("ExosuitModule1/Exosuit").localPosition = SlotHelper.VehicleImgPos;
+            Transform exosuitImage = transform.Find("ExosuitModule1/Exosuit");
+            if (exosuitImage != null)
+                exosuitImage.localPosition = SlotHelper.VehicleImgPos;
 
             SNLogger.Log("uGUI_Equipment Slots Patched!");
         }

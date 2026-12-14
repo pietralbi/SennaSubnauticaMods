@@ -38,6 +38,15 @@ namespace SlotExtender.Configuration
             SLOTKEYBINDINGS.Add(SlotConfigID.Slot_3, GetGameInputBindingDisplay(GameInput.Button.Slot3));
             SLOTKEYBINDINGS.Add(SlotConfigID.Slot_4, GetGameInputBindingDisplay(GameInput.Button.Slot4));
             SLOTKEYBINDINGS.Add(SlotConfigID.Slot_5, GetGameInputBindingDisplay(GameInput.Button.Slot5));
+#if BELOWZERO
+            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_6, FormatKeyCode(SEOptions.Instance.Slot6Key));
+            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_7, FormatKeyCode(SEOptions.Instance.Slot7Key));
+            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_8, FormatKeyCode(SEOptions.Instance.Slot8Key));
+            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_9, FormatKeyCode(SEOptions.Instance.Slot9Key));
+            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_10, FormatKeyCode(SEOptions.Instance.Slot10Key));
+            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_11, FormatKeyCode(SEOptions.Instance.Slot11Key));
+            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_12, FormatKeyCode(SEOptions.Instance.Slot12Key));
+#else
             SLOTKEYBINDINGS.Add(SlotConfigID.Slot_6, GetGameInputBindingDisplay(SEInput.Slot6));
             SLOTKEYBINDINGS.Add(SlotConfigID.Slot_7, GetGameInputBindingDisplay(SEInput.Slot7));
             SLOTKEYBINDINGS.Add(SlotConfigID.Slot_8, GetGameInputBindingDisplay(SEInput.Slot8));
@@ -45,6 +54,7 @@ namespace SlotExtender.Configuration
             SLOTKEYBINDINGS.Add(SlotConfigID.Slot_10, GetGameInputBindingDisplay(SEInput.Slot10));
             SLOTKEYBINDINGS.Add(SlotConfigID.Slot_11, GetGameInputBindingDisplay(SEInput.Slot11));
             SLOTKEYBINDINGS.Add(SlotConfigID.Slot_12, GetGameInputBindingDisplay(SEInput.Slot12));
+#endif
 
             foreach (KeyValuePair<SlotConfigID, string> kvp in SLOTKEYBINDINGS)
             {
@@ -185,5 +195,17 @@ namespace SlotExtender.Configuration
 
             return binding.Length == 1 ? binding.ToUpperInvariant() : binding;
         }
+
+#if BELOWZERO
+        private static string FormatKeyCode(KeyCode key)
+        {
+            string binding = key.ToString();
+            if (binding.StartsWith("Alpha", StringComparison.OrdinalIgnoreCase))
+                binding = binding.Substring("Alpha".Length);
+            else if (binding.StartsWith("Keypad", StringComparison.OrdinalIgnoreCase))
+                binding = "Num" + binding.Substring("Keypad".Length);
+            return binding;
+        }
+#endif
     }
 }

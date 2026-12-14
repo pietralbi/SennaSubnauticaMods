@@ -72,6 +72,20 @@ namespace SlotExtender
         SeamothModule10,
         SeamothModule11,
         SeamothModule12,
+#if BELOWZERO
+        SeaTruckModule1,
+        SeaTruckModule2,
+        SeaTruckModule3,
+        SeaTruckModule4,
+        SeaTruckModule5,
+        SeaTruckModule6,
+        SeaTruckModule7,
+        SeaTruckModule8,
+        SeaTruckModule9,
+        SeaTruckModule10,
+        SeaTruckModule11,
+        SeaTruckModule12,
+#endif
     };
 
     public class SlotData

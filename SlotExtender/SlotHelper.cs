@@ -10,6 +10,9 @@ namespace SlotExtender
     {
         public static string[] SessionSeamothSlotIDs { get; private set; }
         public static string[] SessionExosuitSlotIDs { get; private set; }
+#if BELOWZERO
+        public static string[] SessionSeaTruckSlotIDs { get; private set; }
+#endif
         public static string[] NewChipSlotIDs { get; private set; }
 
         public static SlotPosLayout SessionSlotPosLayout = SEConfig.SLOT_LAYOUT == SlotLayout.Grid ? new SlotPosGrid() : (SlotPosLayout)new SlotPosCircle();
@@ -60,6 +63,20 @@ namespace SlotExtender
             { SlotName.SeamothModule10, "SeamothModule10" },
             { SlotName.SeamothModule11, "SeamothModule11" },
             { SlotName.SeamothModule12, "SeamothModule12" },
+#if BELOWZERO
+            { SlotName.SeaTruckModule1,  "SeaTruckModule1"  },
+            { SlotName.SeaTruckModule2,  "SeaTruckModule2"  },
+            { SlotName.SeaTruckModule3,  "SeaTruckModule3"  },
+            { SlotName.SeaTruckModule4,  "SeaTruckModule4"  },
+            { SlotName.SeaTruckModule5,  "SeaTruckModule5"  },
+            { SlotName.SeaTruckModule6,  "SeaTruckModule6"  },
+            { SlotName.SeaTruckModule7,  "SeaTruckModule7"  },
+            { SlotName.SeaTruckModule8,  "SeaTruckModule8"  },
+            { SlotName.SeaTruckModule9,  "SeaTruckModule9"  },
+            { SlotName.SeaTruckModule10, "SeaTruckModule10" },
+            { SlotName.SeaTruckModule11, "SeaTruckModule11" },
+            { SlotName.SeaTruckModule12, "SeaTruckModule12" },
+#endif
         };
 
         public static List<SlotData> NewChipSlots = new List<SlotData>()
@@ -83,6 +100,22 @@ namespace SlotExtender
             new SlotData(slotStringCache[SlotName.SeamothModule11], SlotConfigID.Slot_11, SlotPos[10], SlotType.CloneNormal),
             new SlotData(slotStringCache[SlotName.SeamothModule12], SlotConfigID.Slot_12, SlotPos[11], SlotType.CloneNormal)
         };
+
+#if BELOWZERO
+        public static List<SlotData> SessionSeaTruckSlots = CreateBaseSeaTruckSlots();
+
+        public static readonly List<SlotData> NewSeaTruckSlots = new List<SlotData>()
+        {
+            new SlotData(slotStringCache[SlotName.SeaTruckModule5], SlotConfigID.Slot_5, SlotPos[4], SlotType.CloneNormal),
+            new SlotData(slotStringCache[SlotName.SeaTruckModule6], SlotConfigID.Slot_6, SlotPos[5], SlotType.CloneNormal),
+            new SlotData(slotStringCache[SlotName.SeaTruckModule7], SlotConfigID.Slot_7, SlotPos[6], SlotType.CloneNormal),
+            new SlotData(slotStringCache[SlotName.SeaTruckModule8], SlotConfigID.Slot_8, SlotPos[7], SlotType.CloneNormal),
+            new SlotData(slotStringCache[SlotName.SeaTruckModule9], SlotConfigID.Slot_9, SlotPos[8], SlotType.CloneNormal),
+            new SlotData(slotStringCache[SlotName.SeaTruckModule10], SlotConfigID.Slot_10, SlotPos[9], SlotType.CloneNormal),
+            new SlotData(slotStringCache[SlotName.SeaTruckModule11], SlotConfigID.Slot_11, SlotPos[10], SlotType.CloneNormal),
+            new SlotData(slotStringCache[SlotName.SeaTruckModule12], SlotConfigID.Slot_12, SlotPos[11], SlotType.CloneNormal)
+        };
+#endif
 
         public static List<SlotData> SessionExosuitSlots = CreateBaseExosuitSlots();
 
@@ -108,6 +141,19 @@ namespace SlotExtender
                 new SlotData(slotStringCache[SlotName.SeamothModule4], SlotConfigID.Slot_4, SlotPos[3], SlotType.OriginalNormal),
             };
         }
+
+#if BELOWZERO
+        private static List<SlotData> CreateBaseSeaTruckSlots()
+        {
+            return new List<SlotData>()
+            {
+                new SlotData(slotStringCache[SlotName.SeaTruckModule1], SlotConfigID.Slot_1, SlotPos[0], SlotType.OriginalNormal),
+                new SlotData(slotStringCache[SlotName.SeaTruckModule2], SlotConfigID.Slot_2, SlotPos[1], SlotType.OriginalNormal),
+                new SlotData(slotStringCache[SlotName.SeaTruckModule3], SlotConfigID.Slot_3, SlotPos[2], SlotType.OriginalNormal),
+                new SlotData(slotStringCache[SlotName.SeaTruckModule4], SlotConfigID.Slot_4, SlotPos[3], SlotType.OriginalNormal)
+            };
+        }
+#endif
 
         private static List<SlotData> CreateBaseExosuitSlots()
         {
@@ -155,6 +201,9 @@ namespace SlotExtender
             SessionNewChipSlots.Clear();
             SessionSeamothSlots = CreateBaseSeamothSlots();
             SessionExosuitSlots = CreateBaseExosuitSlots();
+#if BELOWZERO
+            SessionSeaTruckSlots = CreateBaseSeaTruckSlots();
+#endif
 
             for (int i = 0; i < SEConfig.PLAYER_EXTRA_CHIP_SLOTS; i++)
             {
@@ -163,7 +212,11 @@ namespace SlotExtender
 
             for (int i = 0; i < SEConfig.SEAMOTH_EXTRA_SLOTS; i++)
             {
+#if BELOWZERO
+                SessionSeaTruckSlots.Add(NewSeaTruckSlots[i]);
+#else
                 SessionSeamothSlots.Add(NewSeamothSlots[i]);
+#endif
             }
 
             for (int i = 0; i < SEConfig.EXOSUIT_EXTRA_SLOTS; i++)
@@ -192,6 +245,14 @@ namespace SlotExtender
                 SessionExosuitSlotIDs[i] = SessionExosuitSlots[i].SlotID;
             }
 
+#if BELOWZERO
+            SessionSeaTruckSlotIDs = new string[SessionSeaTruckSlots.Count];
+            for (int i = 0; i < SessionSeaTruckSlotIDs.Length; i++)
+            {
+                SessionSeaTruckSlotIDs[i] = SessionSeaTruckSlots[i].SlotID;
+            }
+#endif
+
         }
 
         public static void ExpandSlotMapping()
@@ -210,6 +271,16 @@ namespace SlotExtender
                         break;
                 }
             }
+
+#if BELOWZERO
+            foreach (SlotData slotData in SessionSeaTruckSlots)
+            {
+                if (slotData.SlotType == SlotType.CloneNormal)
+                {
+                    Equipment.slotMapping.Add(slotData.SlotID, EquipmentType.SeaTruckModule);
+                }
+            }
+#endif
 
             foreach (SlotData slotData in SessionExosuitSlots)
             {
@@ -244,6 +315,15 @@ namespace SlotExtender
                 slotData.KeyCodeName = result ?? string.Empty;
                 ALLSLOTS.Add(slotData.SlotID, slotData);
             }
+
+#if BELOWZERO
+            foreach (SlotData slotData in SessionSeaTruckSlots)
+            {
+                SEConfig.SLOTKEYBINDINGS.TryGetValue(slotData.SlotConfigID, out string result);
+                slotData.KeyCodeName = result ?? string.Empty;
+                ALLSLOTS.Add(slotData.SlotID, slotData);
+            }
+#endif
 
             foreach (SlotData slotData in SessionExosuitSlots)
             {

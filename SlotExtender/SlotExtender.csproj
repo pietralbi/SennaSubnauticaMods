@@ -36,6 +36,40 @@
     <Prefer32Bit>false</Prefer32Bit>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Subnautica|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\bin\Subnautica\SlotExtender\</OutputPath>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'BelowZero|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\bin\BelowZero\SlotExtender\</OutputPath>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Deploy|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\bin\Deploy\SlotExtender\</OutputPath>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DeployToGame>true</DeployToGame>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'DeployBelowZero|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\bin\DeployBelowZero\SlotExtender\</OutputPath>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DeployToGame>true</DeployToGame>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Trace|AnyCPU'">
     <DebugSymbols>true</DebugSymbols>
     <OutputPath>$(BepInExDir)\plugins\SlotExtender\</OutputPath>
@@ -58,8 +92,10 @@
     <Compile Include="Patches\uGUI_Equipment_Patch.cs" />
     <Compile Include="Patches\Equipment_Patch.cs" />
     <Compile Include="Patches\Exosuit_Patch.cs" />
-    <Compile Include="Patches\Seamoth_Patch.cs" />
+    <Compile Include="Patches\Seamoth_Patch.cs" Condition="'$(GameTarget)' == 'Subnautica'" />
+    <Compile Include="Patches\SeaTruck_Patch.cs" Condition="'$(GameTarget)' == 'BelowZero'" />
     <Compile Include="SlotExtenderControl.cs" />
+    <Compile Include="SeaTruckSlotExtenderControl.cs" Condition="'$(GameTarget)' == 'BelowZero'" />
     <Compile Include="SlotExtender.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SlotHelper.cs" />

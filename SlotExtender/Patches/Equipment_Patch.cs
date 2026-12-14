@@ -17,6 +17,7 @@ namespace SlotExtender.Patches
 
             bool isExtendedSeamothSlot = SlotHelper.IsExtendedSeamothSlot(slot);
 
+#if SUBNAUTICA
             if (isExtendedSeamothSlot && techTypeInSlot == TechType.SeamothTorpedoModule)
             {
                 // Do not allow torpedo modules in extended slots in Seamoth
@@ -24,6 +25,7 @@ namespace SlotExtender.Patches
                 ErrorMessage.AddDebug("Slot Extender:\nTorpedo module not allowed for this slot!");
                 return false;
             }
+#endif
 
             if (techTypeInSlot == TechType.VehicleStorageModule)
             {
@@ -37,6 +39,7 @@ namespace SlotExtender.Patches
                         return false;
                     }
                 }
+#if SUBNAUTICA
                 else if (SEConfig.STORAGE_SLOTS_OFFSET == 0)
                 {
                     if (!isExtendedSeamothSlot)
@@ -76,6 +79,7 @@ namespace SlotExtender.Patches
 
                     return false;
                 }
+#endif
             }
 
             return true;
